@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Windows 11 on the Anbernic RG Vita Pro: the workspace.
+
+    repo init -u https://github.com/notime2d8/rg-vita-pro-windows -b main
+    repo sync -c
+    (put a Windows 11 23H2 ARM64 ISO in iso/)
+    ./build.sh
+
+  The sources are pinned to the revisions the release packages in
+  config/assets.conf were built from. ./build.sh uses those packages;
+  build.sh, given the from-source option, builds the firmware from edk2-rk3576 here.
+-->
+<manifest>
+  <remote name="github" fetch="https://github.com/" />
+  <default remote="github" sync-c="true" sync-j="4" />
+
+  <!-- This project: build.sh, the image builder and the deployment scripts. -->
+  <project name="notime2d8/rg-vita-pro-windows" path="vita" revision="main">
+    <linkfile src="build.sh" dest="build.sh" />
+    <linkfile src="README.md" dest="README.md" />
+  </project>
+
+  <!-- UEFI firmware (RK3576 EDK2 port with the Vita board). -->
+  <project name="notime2d8/edk2-rk3576" path="edk2-rk3576"
+           revision="7580e05ba29afeb89a9f1f45ae8a818ae52768c4" upstream="rg-vita-pro"
+           sync-s="true" />
+
+  <!-- Windows drivers and tools (SD, I2C, audio, controls, battery, USB-C, ...). -->
+  <project name="notime2d8/woa-rk3576" path="woa-rk3576"
+           revision="d0f58cbc736bf22d84552f6c9cff2891276e6bba" upstream="rg-vita-pro" />
+
+  <!-- Mali-G52 WDDM display and graphics driver, and the Mesa patches. -->
+  <project name="notime2d8/wddm-mali-g52" path="wddm-mali-g52"
+           revision="bef4bcac7010683452e709b825db5b744bd45c1a" upstream="rg-vita-pro" />
+
+  <!-- Realtek RTL8852BS Wi-Fi driver. -->
+  <project name="notime2d8/rtw89-win" path="rtw89-win"
+           revision="09147c5370187d0262917d7843e5d7134e03ee9b" upstream="rg-vita-pro" />
+</manifest>
