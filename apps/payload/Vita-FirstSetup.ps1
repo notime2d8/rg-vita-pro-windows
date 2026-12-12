@@ -163,8 +163,10 @@ Step 'Trust the CPU idle timer HAL extension (for setup CPU Idle States = Core p
 Step 'OpenSSH Server (installed, turned off)' {
     $ssh = Join-Path $env:SystemDrive 'VitaTools\RemoteAccess'
     if (-not (Get-Service sshd -ErrorAction SilentlyContinue)) {
-        $msi = Get-ChildItem $ssh -Filter 'OpenSSH-ARM64*.msi' | Select-Object -First 1
-        if (-not $msi) { throw "no OpenSSH MSI in $ssh" }
+        $msi = Get-ChildItem $ssh -Filter 'OpenSSH-ARM64*.msi' -ErrorAction SilentlyContinue | Select-Object -First 1
+        # build.sh adds the installer only with --ssh-key: without it there is
+        # no SSH server at all, which is not an error.
+        if (-not $msi) { 'not in this image (built without --ssh-key); no SSH server'; return }
         Run-Exe 'msiexec.exe' ('/i "{0}" /qn /norestart /l*v "{1}"' -f $msi.FullName, (Join-Path $root 'OpenSSH-msi.log')) @(0, 3010)
     } else { 'already installed' }
     Stop-Service sshd -Force -ErrorAction SilentlyContinue
