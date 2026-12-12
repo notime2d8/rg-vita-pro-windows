@@ -15,5 +15,3 @@ The easiest source is the
 its SHA-256 against the one the page shows, and put it here. Microsoft also
 offers 23H2 ARM64 media through Windows Insider and volume licensing, and
 UUP dump can build an ISO from Microsoft's update servers.
-
-You need a Windows licence for the device.

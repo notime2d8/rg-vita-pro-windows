@@ -32,7 +32,6 @@ Windows shows "Test Mode" in a desktop corner.
   [Windows on Arm Downloader](https://arkt-7.github.io/woawin/); see
   [iso/README.md](iso/README.md). 24H2 and later do not start on the
   RK3576.
-- A Windows licence for the device.
 
 ## Build
 
