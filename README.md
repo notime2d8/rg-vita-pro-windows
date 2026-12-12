@@ -4,6 +4,8 @@ Build a microSD card that installs Windows 11 on the Anbernic RG Vita Pro
 (RK3576), with drivers for the controls, screen, graphics, sound, Wi-Fi,
 Bluetooth, battery and USB-C, and a set of emulators ready to go.
 
+![Windows 11 Home on the RG Vita Pro: Task Manager shows the Rockchip RK3576 CPU and the Mali GPU](docs/vita-desktop.png)
+
 This repository is the starting point. It holds the image builder and a
 manifest for Android's `repo` tool that brings in the sources: the UEFI
 firmware, the Windows drivers, the Mali graphics driver and the Wi-Fi

@@ -194,6 +194,16 @@ Step 'Remove preinstalled ads and trials' {
         catch { "could not remove $($p.DisplayName): $($_.Exception.Message)" }
     }
     "removed $n provisioned apps"
+    # Copilot is not a provisioned app: Windows keeps it in Windows\InboxApps
+    # and installs it for each new account at its first sign-in (December 11,
+    # 2026). The Deprovisioned key is what Remove-AppxProvisionedPackage leaves
+    # for the apps above; it keeps Windows from installing Copilot for new
+    # accounts and after updates. Vita-FirstLogon.ps1 removes any copy that
+    # still arrives.
+    foreach ($family in 'Microsoft.Copilot_8wekyb3d8bbwe') {
+        New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\$family" -Force | Out-Null
+        "deprovisioned $family"
+    }
 }
 
 Step 'Start menu: VitaControl shortcut and pins' {

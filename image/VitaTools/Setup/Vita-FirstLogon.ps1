@@ -154,6 +154,17 @@ function Enable-Ssh {
 # not during Windows setup because its per-user values only reach a user who is signed in, and
 # so that setup's own pages run on an unchanged Windows. Undo-VitaTune.cmd puts everything back;
 # after that this does not run again (the Tune value below stays set).
+# Copilot comes from Windows\InboxApps, not the provisioned apps, so Windows
+# installs it at an account's first sign-in. Vita-FirstSetup.ps1 deprovisions it
+# first; a copy that still arrived is removed here for every account.
+function Remove-Copilot {
+    $found = @(Get-AppxPackage -AllUsers -Name 'Microsoft.Copilot' -ErrorAction SilentlyContinue)
+    if (-not $found.Count) { Say 'Copilot: not installed.'; return }
+    foreach ($p in $found) {
+        Remove-AppxPackage -Package $p.PackageFullName -AllUsers -ErrorAction Stop
+        Say "Copilot: removed $($p.PackageFullName)."
+    }
+}
 function Enable-Tune {
     $state = 'HKLM:\SOFTWARE\VitaMali\FirstLogon'
     if ((Get-ItemProperty -Path $state -Name Tune -ErrorAction SilentlyContinue).Tune) { return }
@@ -219,6 +230,7 @@ try {
     try { Enable-Ssh } catch { Say "SSH: $($_.Exception.Message)" }
     $waited = [Diagnostics.Stopwatch]::StartNew()
     try { Enable-Tune } catch { Say "Tune: $($_.Exception.Message)" }
+    try { Remove-Copilot } catch { Say "Copilot: $($_.Exception.Message)" }
     $state = 'HKLM:\SOFTWARE\VitaMali\FirstLogon'
     if (-not (Test-Path -LiteralPath $state)) { New-Item -Path $state -Force | Out-Null }
     $tries = [int](Get-ItemProperty -Path $state -Name Tries -ErrorAction SilentlyContinue).Tries + 1

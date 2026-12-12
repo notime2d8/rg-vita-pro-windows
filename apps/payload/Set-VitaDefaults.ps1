@@ -202,6 +202,16 @@ function Set-OnlinePower {
             $path = "$plans\$scheme\$($group.Sub)\$($group.Setting)"
             foreach ($source in 'AC','DC') {
                 if ((Read-Value $lm $path "${source}SettingIndex") -ne $group[$source]) {
+                    # The first-run display hold (deploy-vita-sd.cmd) sets the display
+                    # timeout as a policy, and powercfg refuses a setting a policy
+                    # holds ("Group policy override settings exist", December 11,
+                    # 2026). The plan value goes into the registry instead and takes
+                    # over when Vita-FirstLogon.ps1 ends the hold.
+                    if ($null -ne (Read-Value $lm "SOFTWARE\Policies\Microsoft\Power\PowerSettings\$($group.Setting)" "${source}SettingIndex")) {
+                        Set-Value $lm $path "${source}SettingIndex" $group[$source]
+                        Write-Host "Power scheme $scheme $($group.Setting) $source set to $($group[$source]) in the registry (a policy holds it for now)"
+                        continue
+                    }
                     Invoke-Checked powercfg.exe @(('/set{0}valueindex' -f $source.ToLowerInvariant()),$scheme,$group.Sub,$group.Setting,$group[$source])
                     Write-Host "Set power scheme $scheme $($group.Setting) $source to $($group[$source])"
                     if ($scheme -eq $active) { $changed = $true }
