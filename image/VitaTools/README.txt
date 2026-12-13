@@ -10,8 +10,8 @@ What this image sets up by itself
   C++ runtimes, the Vulkan loader, the Vita's power button and display
   settings, and the VitaControl panel (press HOME).
 - A few minutes after the first sign-in, the Mali graphics driver installs
-  and Windows restarts once by itself (a one-minute notice comes first). The
-  screen can go blank for a moment before that restart.
+  and takes over the screen without a restart (the screen can blink for a
+  moment).
 
 VitaControl (HOME button)
 - Quick settings, controller, display, performance, Graphics (per-game

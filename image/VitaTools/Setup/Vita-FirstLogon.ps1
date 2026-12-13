@@ -261,6 +261,7 @@ try {
     $rest = 90 - [int]$waited.Elapsed.TotalSeconds
     if ($rest -gt 0) { Start-Sleep -Seconds $rest }
 
+    $restart = $false
     # The setup repair takes Mali out of the driver store and leaves its service
     # at Start=4; only turn it back on if its driver file is still there.
     $sys = $null
@@ -270,7 +271,8 @@ try {
     }
     if ($svc -and $svc.Start -eq 4 -and $sys -and (Test-Path -LiteralPath $sys)) {
         Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\maliwddm' -Name Start -Value 3 -Type DWord
-        Say 'Mali was installed but disabled; turned on.'
+        Say 'Mali was installed but disabled; turned on (it loads at the next start).'
+        $restart = $true
     } else {
         $inf = Join-Path $env:SystemDrive 'VitaTools\Mali\maliwddm.inf'
         if (-not (Test-Path -LiteralPath $inf)) { Done "$inf is missing." }
@@ -280,15 +282,23 @@ try {
             & certutil.exe -f -addstore Root $_.FullName | Out-Null
             & certutil.exe -f -addstore TrustedPublisher $_.FullName | Out-Null
         }
-        Say 'Installing the Mali graphics driver (the screen can go blank until the restart).'
+        # Mali starts over the running desktop; the screen can blink while it takes over.
+        Say 'Installing the Mali graphics driver.'
         $out = & pnputil.exe /add-driver $inf /install 2>&1
+        $code = $LASTEXITCODE
         $out | ForEach-Object { Say "   $_" }
-        if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3010) { Say "pnputil returned $LASTEXITCODE; will try again at the next sign-in."; exit 0 }
+        if ($code -ne 0 -and $code -ne 3010) { Say "pnputil returned $code; will try again at the next sign-in."; exit 0 }
+        # 3010: Windows asks for a restart to finish. Otherwise Mali is already running.
+        if ($code -eq 3010) { $restart = $true }
     }
     try { Restore-DisplayTimeouts 'first sign-in task finished' } catch { Say "Display hold: $($_.Exception.Message)" }
     Unregister-ScheduledTask -TaskName $task -TaskPath '\' -Confirm:$false -ErrorAction SilentlyContinue
-    Say 'Restarting in 60 seconds to load the graphics driver.'
-    & shutdown.exe /r /t 60 /c 'The RG Vita Pro restarts in one minute to finish installing its graphics driver.'
+    if ($restart) {
+        Say 'Restarting in 60 seconds to load the graphics driver.'
+        & shutdown.exe /r /t 60 /c 'The RG Vita Pro restarts in one minute to finish installing its graphics driver.'
+    } else {
+        Say 'Mali graphics driver running; no restart needed.'
+    }
 } catch {
     Say "FAILED: $($_.Exception.Message)"
 }

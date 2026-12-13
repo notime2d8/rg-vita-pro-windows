@@ -1,11 +1,12 @@
 @echo off
 rem Right-click, Run as administrator. Turns the Mali graphics driver on after
-rem a setup that ran on the basic display, then restarts Windows.
-rem  - Driver already installed but disabled (Start 4): sets Start 3.
-rem  - Driver never installed: installs C:\VitaTools\Mali. HDMI can go blank
-rem    until the restart, because Mali then starts over the running desktop.
-rem If HDMI stays blank after the restart, turn Mali off again from an
-rem administrator prompt (or over SSH) and restart:
+rem a setup that ran on the basic display.
+rem  - Driver already installed but disabled (Start 4): sets Start 3 and
+rem    restarts Windows, since the driver loads at start.
+rem  - Driver never installed: installs C:\VitaTools\Mali, which starts over
+rem    the running desktop (the screen can blink); no restart.
+rem If the screen stays blank, turn Mali off again from an administrator
+rem prompt (or over SSH) and restart:
 rem   reg add HKLM\SYSTEM\CurrentControlSet\Services\maliwddm /v Start /t REG_DWORD /d 4 /f
 setlocal
 net session >nul 2>&1 || (echo Run this as administrator. & pause & exit /b 1)
@@ -17,10 +18,12 @@ goto restart
 
 :install
 if not exist "%~dp0Mali\maliwddm.inf" (echo %~dp0Mali\maliwddm.inf is missing. & pause & exit /b 1)
-echo Installing Mali. The screen can go blank; Windows restarts by itself.
-shutdown /r /t 180
+echo Installing Mali. The screen can blink while it takes over.
 pnputil /add-driver "%~dp0Mali\maliwddm.inf" /install
-shutdown /a >nul 2>&1
+if errorlevel 3010 if not errorlevel 3011 goto restart
+echo Mali is on.
+pause
+exit /b 0
 
 :restart
 echo Mali is on. Windows restarts in 20 seconds to load it.
