@@ -227,6 +227,14 @@ def cmd_stage(a):
         if a.ssh_msi:
             shutil.copyfile(a.ssh_msi, stage / 'VitaTools/RemoteAccess' / a.ssh_msi.name)
         say('SSH: the first sign-in turns on OpenSSH Server for this key (local subnet only).')
+    if a.wifi_profile:
+        xml = a.wifi_profile.read_text(encoding='utf-8-sig', errors='strict')
+        if '<WLANProfile' not in xml or '<keyMaterial>' not in xml:
+            raise SystemExit(f'{a.wifi_profile}: not a Wi-Fi profile exported with key=clear')
+        wifi = stage / 'VitaTools/Setup/WiFi'
+        wifi.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(a.wifi_profile, wifi / 'profile.xml')
+        say('Wi-Fi: the first sign-in adds this network; the image holds its password.')
     (stage / 'VITAPE.TAG').write_bytes(TAGS['VITAPE.TAG'])
     if a.note:
         shutil.copyfile(a.note, stage / 'VitaPro-Build.txt')
@@ -460,6 +468,7 @@ def main():
     s.add_argument('--stage', type=Path, required=True)
     s.add_argument('--ssh-key', type=Path)
     s.add_argument('--ssh-msi', type=Path)
+    s.add_argument('--wifi-profile', type=Path)
     s.add_argument('--note', type=Path)
     ap = sub.add_parser('apps')
     ap.add_argument('--packages', type=Path, required=True)

@@ -149,6 +149,19 @@ function Enable-Ssh {
     $out | ForEach-Object { Say "   $_" }
 }
 
+# build.sh --wifi-profile: a Wi-Fi profile for this card's owner. Added for every user,
+# then deleted, since it holds the network's password in clear text.
+function Add-WiFi {
+    $dir = Join-Path $env:SystemDrive 'VitaTools\Setup\WiFi'
+    if (-not (Test-Path -LiteralPath $dir)) { return }
+    foreach ($x in @(Get-ChildItem -LiteralPath $dir -Filter '*.xml')) {
+        $out = & netsh.exe wlan add profile filename="$($x.FullName)" user=all 2>&1
+        if ($LASTEXITCODE -ne 0) { Say "Wi-Fi: not added yet ($out); next sign-in tries again."; return }
+        Say 'Wi-Fi: network added.'
+    }
+    Remove-Item -LiteralPath $dir -Recurse -Force
+}
+
 # Lighter Windows (C:\VitaTools\Tune\VitaTune.ps1): background services, scheduled tasks and
 # suggestions that cost the SD card, the RAM or the CPU are turned off, once. It runs here and
 # not during Windows setup because its per-user values only reach a user who is signed in, and
@@ -227,6 +240,7 @@ try {
         exit 0
     }
     try { Enable-CpuIdle } catch { Say "CPU idle: $($_.Exception.Message)" }
+    try { Add-WiFi } catch { Say "Wi-Fi: $($_.Exception.Message)" }
     try { Enable-Ssh } catch { Say "SSH: $($_.Exception.Message)" }
     $waited = [Diagnostics.Stopwatch]::StartNew()
     try { Enable-Tune } catch { Say "Tune: $($_.Exception.Message)" }

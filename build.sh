@@ -21,6 +21,10 @@
 #                      VitaControl and the runtimes stay)
 #   --ssh-key FILE     developer images: the first sign-in turns on OpenSSH
 #                      Server for this ed25519 public key (local subnet only)
+#   --wifi-profile FILE  a Wi-Fi profile exported on Windows with
+#                      netsh wlan export profile name=NAME key=clear; the first
+#                      sign-in adds it and deletes the file. The image then
+#                      holds that network's password: keep it to yourself
 #   --any-build        allow a Windows build other than 23H2 (22631)
 #   --keep             keep out/work (the applied Windows partition) for the next build
 #
@@ -50,6 +54,7 @@ size=28G
 from_source=0
 apps=1
 ssh_key=
+wifi_profile=
 any_build=
 keep=0
 list_editions=0
@@ -61,9 +66,10 @@ while [ $# -gt 0 ]; do
         --from-source) from_source=1; shift ;;
         --no-apps) apps=0; shift ;;
         --ssh-key) ssh_key=$(readlink -f "$2"); shift 2 ;;
+        --wifi-profile) wifi_profile=$(readlink -f "$2"); shift 2 ;;
         --any-build) any_build=--any-build; shift ;;
         --keep) keep=1; shift ;;
-        -h|--help) sed -n '3,32p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '3,36p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: $1 (see ./build.sh --help)" >&2; exit 2 ;;
     esac
 done
@@ -185,7 +191,8 @@ step "Deployment files."
 ssh_msi=
 [ -z "$ssh_key" ] || ssh_msi=$(fetch RemoteAccess/OpenSSH-ARM64-v10.4.0.0.msi)
 python3 "$here/scripts/vita_image.py" stage --packages "$packages" --stage "$work/stage" \
-    ${ssh_key:+--ssh-key "$ssh_key" --ssh-msi "$ssh_msi"}
+    ${ssh_key:+--ssh-key "$ssh_key" --ssh-msi "$ssh_msi"} \
+    ${wifi_profile:+--wifi-profile "$wifi_profile"}
 step "Apps package."
 python3 "$here/scripts/vita_image.py" apps --packages "$packages" --downloads "$appfiles" --output "$work/VitaApps.wim"
 

@@ -70,6 +70,7 @@ Options (`./build.sh --help`):
 | `--no-apps` | no emulators, VLC or Moonlight |
 | `--from-source` | build the firmware from `edk2-rk3576` instead of downloading it |
 | `--ssh-key key.pub` | developer images: OpenSSH Server for this key at first sign-in |
+| `--wifi-profile file.xml` | your own images: a Wi-Fi network exported on Windows with `netsh wlan export profile name=NAME key=clear`, added at first sign-in. The image holds its password, so don't share it |
 
 ## Install
 
@@ -113,12 +114,14 @@ the installation.
 
 `build.sh` downloads the files in [config/assets.conf](config/assets.conf)
 and checks each sha256. Most come from their own projects; these are on
-this repository's [r8 release](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r8):
+this repository's [r9](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r9)
+(firmware and packages) and [r8](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r8)
+(the rest) releases:
 
 | File | Source |
 | --- | --- |
 | `VitaPro-firmware.img.xz` | [edk2-rk3576](https://github.com/notime2d8/edk2-rk3576/tree/rg-vita-pro), the commit in `default.xml` (`--from-source` builds it) |
-| `vita-packages.tar.xz` | Windows drivers from [woa-rk3576](https://github.com/notime2d8/woa-rk3576/tree/rg-vita-pro) and [rtw89-win](https://github.com/notime2d8/rtw89-win/tree/rg-vita-pro), the Mali graphics driver from [wddm-mali-g52](https://github.com/notime2d8/wddm-mali-g52/tree/rg-vita-pro) (Mali 7.11.47.2818), VitaControl 1.0.38 and VitaRotate; test-signed |
+| `vita-packages.tar.xz` | Windows drivers from [woa-rk3576](https://github.com/notime2d8/woa-rk3576/tree/rg-vita-pro) and [rtw89-win](https://github.com/notime2d8/rtw89-win/tree/rg-vita-pro), the Mali graphics driver from [wddm-mali-g52](https://github.com/notime2d8/wddm-mali-g52/tree/rg-vita-pro) (Mali 7.11.47.2828), VitaControl 1.0.39 and VitaRotate; test-signed |
 | `vulkan-1.dll` (ARM64X, x86) | the Khronos [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) v1.4.363 |
 | `dolphin-master-2609-332-arm64.7z` | the official Dolphin development build 2609-332, unchanged ([dolphin-emu.org](https://dolphin-emu.org/download/)) |
 | `ARMSX2-woa-9b2108f.zip` | [ARMSX2](https://github.com/notime2d8/ARMSX2/tree/armsx2-woa), commit `9b2108f` |
