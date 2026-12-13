@@ -36,5 +36,5 @@
 
   <!-- Realtek RTL8852BS Wi-Fi driver. -->
   <project name="notime2d8/rtw89-win" path="rtw89-win"
-           revision="09147c5370187d0262917d7843e5d7134e03ee9b" upstream="rg-vita-pro" />
+           revision="ebe6a12fca022e4f7494a89d5103fe0964876ddc" upstream="rg-vita-pro" />
 </manifest>
