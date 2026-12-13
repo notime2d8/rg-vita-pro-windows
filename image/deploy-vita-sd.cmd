@@ -119,6 +119,12 @@ rem The WINPE copy of Vita-FirstLogon.ps1 (from the tree) over the apps
 rem package's, so the first-run display hold (step 5) always comes with the
 rem script that ends it.
 if exist "%MEDIA%\VitaTools\Setup\Vita-FirstLogon.ps1" copy /y "%MEDIA%\VitaTools\Setup\Vita-FirstLogon.ps1" W:\VitaTools\Setup\Vita-FirstLogon.ps1 >> "%LOG%" 2>&1
+rem build.sh --wifi-profile: the profile goes to C: for the first sign-in, which
+rem adds it and deletes it there. It holds the Wi-Fi password, so the copy on
+rem this partition is deleted once it is on C:.
+if exist "%MEDIA%\VitaTools\Setup\WiFi\" (
+    xcopy /e /i /y "%MEDIA%\VitaTools\Setup\WiFi" W:\VitaTools\Setup\WiFi >> "%LOG%" 2>&1 && rmdir /s /q "%MEDIA%\VitaTools\Setup\WiFi" >> "%LOG%" 2>&1
+)
 if not exist W:\Windows\Setup\Scripts mkdir W:\Windows\Setup\Scripts >> "%LOG%" 2>&1
 copy /y W:\VitaTools\Setup\SetupComplete.cmd W:\Windows\Setup\Scripts\SetupComplete.cmd >> "%LOG%" 2>&1 || goto :fail
 copy /y W:\VitaTools\Setup\README.txt W:\VitaTools\README.txt >> "%LOG%" 2>&1
