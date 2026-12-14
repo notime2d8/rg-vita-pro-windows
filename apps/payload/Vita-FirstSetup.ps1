@@ -86,6 +86,26 @@ Step 'Hide the WINPE partition (no drive letter)' {
     if (-not $found) { 'no WINPE partition on the Windows card' }
 }
 
+Step 'Second card on D:' {
+    # At the first start WINPE still held D:, so a second microSD card that
+    # was already in its slot became E: and Windows remembers that. Games and
+    # emulator paths (D:\Roms) expect D:. A card put in later gets D: by itself.
+    $disk = (Get-Partition -DriveLetter $env:SystemDrive.TrimEnd(':')).DiskNumber
+    $parts = @(Get-Disk | Where-Object { $_.Number -ne $disk -and $_.BusType -eq 'SD' } |
+        ForEach-Object { Get-Partition -DiskNumber $_.Number -ErrorAction SilentlyContinue } |
+        Where-Object { $_.DriveLetter -and $_.DriveLetter -ne [char]0 })
+    if ($parts.Count -eq 0) { 'no second card with a drive letter' }
+    elseif ($parts.Count -gt 1) { "the second card has $($parts.Count) lettered partitions; left alone" }
+    elseif ($parts[0].DriveLetter -eq 'D') { 'the second card is D: already' }
+    elseif (Test-Path -LiteralPath 'D:\') { "D: is in use; the second card stays $($parts[0].DriveLetter):" }
+    else {
+        # A letter Windows kept for something that is gone would refuse the move.
+        Remove-ItemProperty -Path 'HKLM:\SYSTEM\MountedDevices' -Name '\DosDevices\D:' -ErrorAction SilentlyContinue
+        Set-Partition -DiskNumber $parts[0].DiskNumber -PartitionNumber $parts[0].PartitionNumber -NewDriveLetter D
+        "second card moved from $($parts[0].DriveLetter): to D:"
+    }
+}
+
 Step 'Delete C:\install.wim' {
     $wim = Join-Path $env:SystemDrive 'install.wim'
     if (Test-Path -LiteralPath $wim) { Remove-Item -LiteralPath $wim -Force; 'deleted' } else { 'not present' }
