@@ -28,7 +28,7 @@
 
   <!-- Windows drivers and tools (SD, I2C, audio, controls, battery, USB-C, ...). -->
   <project name="notime2d8/woa-rk3576" path="woa-rk3576"
-           revision="b42ca34c9880391713d7fa28106ef19c8bafad2d" upstream="rg-vita-pro" />
+           revision="e7848495da8bbbb5270bd9f485ab950da7b01405" upstream="rg-vita-pro" />
 
   <!-- Mali-G52 WDDM display and graphics driver, and the Mesa patches. -->
   <project name="notime2d8/wddm-mali-g52" path="wddm-mali-g52"
