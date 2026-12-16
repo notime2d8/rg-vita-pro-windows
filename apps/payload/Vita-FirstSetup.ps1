@@ -13,7 +13,7 @@
 #   3. Microsoft Visual C++ runtimes (ARM64, x64, x86).
 #   4. Vulkan loader (vulkan-1.dll) for ARM64, x64 and x86 programs.
 #   5. Graphics settings store: the Vulkan driver's opt-in switch for all programs.
-#   6. Emulators: PPSSPP, Dolphin, DuckStation, ARMSX2, DSperate; Moonlight
+#   6. Emulators: PPSSPP, Dolphin, DuckStation, ARMSX2, DSperate, Azahar; Moonlight
 #      (game streaming); VLC.
 #   7. OpenSSH Server: installed, but turned off (service disabled, no keys,
 #      no firewall opening). See C:\VitaTools\RemoteAccess\README-SSH.txt.
@@ -162,6 +162,10 @@ Step 'DSperate' {
     $zip = Get-ChildItem (Join-Path $root 'Apps') -Filter 'dsperate*.zip' | Select-Object -First 1
     & (Join-Path $root 'Apps\Install-DSperate.ps1') -Zip $zip.FullName
 }
+Step 'Azahar' {
+    $zip = Get-ChildItem (Join-Path $root 'Apps') -Filter 'azahar*.zip' | Select-Object -First 1
+    & (Join-Path $root 'Apps\Install-Azahar.ps1') -Zip $zip.FullName
+}
 Step 'Moonlight' {
     $zip = Get-ChildItem (Join-Path $root 'Apps') -Filter 'Moonlight*.zip' | Select-Object -First 1
     & (Join-Path $root 'Apps\Install-Moonlight.ps1') -Zip $zip.FullName
@@ -240,7 +244,7 @@ Step 'Start menu: VitaControl shortcut and pins' {
     # Outlook, Solitaire, WhatsApp, Adobe Express and LinkedIn. The Start pins policy value below is what
     # Start did read on that card, and DisableCloudOptimizedContent keeps the downloaded list away.
     $pins = @()
-    foreach ($l in 'PPSSPP', 'Dolphin', 'DuckStation', 'ARMSX2', 'DSperate', 'Moonlight', 'VitaControl', 'VideoLAN\VLC media player') {
+    foreach ($l in 'PPSSPP', 'Dolphin', 'DuckStation', 'ARMSX2', 'DSperate', 'Azahar', 'Moonlight', 'VitaControl', 'VideoLAN\VLC media player') {
         if (Test-Path (Join-Path $programs "$l.lnk")) { $pins += @{ desktopAppLink = "%ALLUSERSPROFILE%\Microsoft\Windows\Start Menu\Programs\$l.lnk" } }
     }
     $pins += @{ desktopAppLink = '%ALLUSERSPROFILE%\Microsoft\Windows\Start Menu\Programs\Microsoft Edge.lnk' }

@@ -5,7 +5,7 @@ What this image sets up by itself
 - Drivers for the panel, touch, controls, audio, battery and charging, Wi-Fi,
   Bluetooth and the fast SD card mode (SDR104).
 - At the end of Windows setup ("Just a moment", about 5 to 10 minutes): the
-  emulators PPSSPP, Dolphin, DuckStation and ARMSX2, Moonlight for streaming
+  emulators PPSSPP, Dolphin, DuckStation, ARMSX2 and Azahar, Moonlight for streaming
   games from a PC (Start menu), the Microsoft Visual
   C++ runtimes, the Vulkan loader, the Vita's power button and display
   settings, and the VitaControl panel (press HOME).

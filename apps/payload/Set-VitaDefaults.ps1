@@ -280,13 +280,21 @@ try {
             Copy-Item (Join-Path $duckSeed '*') $duckUser -Recurse -Force
             Write-Host 'DuckStation defaults copied.'
         }
+        # Azahar: our defaults (Vulkan, async shaders, Accurate multiplication off) for a user with no settings yet.
+        $azSeed = Join-Path $env:ProgramFiles 'Azahar\VitaDefaults'
+        $azUser = Join-Path $env:APPDATA 'Azahar'
+        if ((Test-Path (Join-Path $azSeed 'config\qt-config.ini')) -and -not (Test-Path (Join-Path $azUser 'config\qt-config.ini'))) {
+            New-Item -ItemType Directory $azUser -Force | Out-Null
+            Copy-Item (Join-Path $azSeed '*') $azUser -Recurse -Force
+            Write-Host 'Azahar defaults copied.'
+        }
         # Defender, once per user: real-time checks of game discs and emulator
         # caches cost about a core in games. The game folder and the emulators'
         # own folders are left out, and scans run at low priority, 20% CPU.
         # Real-time protection stays on for everything else.
         if ((Read-Value $cu 'Software\VitaControl' 'DefenderApplied') -ne 1) {
             try {
-                $paths = 'D:\Roms', 'C:\Games\ARMSX2', (Join-Path $env:LOCALAPPDATA 'DuckStation'),
+                $paths = 'D:\Roms', 'C:\Games\ARMSX2', (Join-Path $env:LOCALAPPDATA 'DuckStation'), (Join-Path $env:APPDATA 'Azahar'),
                     (Join-Path $env:APPDATA 'Dolphin Emulator'), (Join-Path $env:USERPROFILE 'Documents\Dolphin Emulator')
                 Add-MpPreference -ExclusionPath $paths -ErrorAction Stop
                 Set-MpPreference -EnableLowCpuPriority $true -ScanAvgCPULoadFactor 20 -ErrorAction Stop

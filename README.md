@@ -104,7 +104,7 @@ VitaTune).
 | Windows | Windows applied from your ISO on the PC (wimlib), plus `VitaApps.wim`: the first-start scripts, VitaControl, runtimes and apps |
 
 Apps: PPSSPP, Dolphin, DuckStation, ARMSX2 (PS2, Windows ARM64 build),
-DSperate (DS), VLC and Moonlight. The emulators come with settings for the
+DSperate (DS), Azahar (3DS), VLC and Moonlight. The emulators come with settings for the
 Vita's screen and controls. Twenty-four built-in Windows apps the Vita does
 not need (ads, trials, phone, camera and similar; see
 [RemoveApps.txt](image/VitaHardware/RemoveApps.txt)) are removed during
@@ -128,6 +128,8 @@ this repository's [r11](https://github.com/notime2d8/rg-vita-pro-windows/release
 | `ARMSX2-woa-9b2108f.zip` | [ARMSX2](https://github.com/notime2d8/ARMSX2/tree/armsx2-woa), commit `9b2108f` |
 | `Moonlight-6.2.0-vita-arm64.zip` | [moonlight-qt](https://github.com/notime2d8/moonlight-qt/tree/rg-vita-pro), `vita/build.sh` |
 | `dsperate-windows-arm64.zip` | [DSperate](https://github.com/notime2d8/DSperate/tree/rg-vita-pro), `tools/windows/build-arm64.sh` |
+| `azahar-win-arm64-msvc-2127.1.1-vita.zip` | [Azahar](https://github.com/azahar-emu/azahar) 2127.1.1 as built for Windows ARM64 with MSVC by [tordona/azahar-win-arm64](https://github.com/tordona/azahar-win-arm64), with 10 ARMv8.2 FP16 moves rewritten for the Vita's ARMv8.0 cores by [tools/azahar/patch-fp16.py](tools/azahar/patch-fp16.py); no other change |
+| `vc_redist.arm64.exe` | Microsoft Visual C++ 2015-2022 runtime 14.52.37025 for ARM64, unchanged (Azahar needs 14.52 or later) |
 
 ## This repository
 
