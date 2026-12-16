@@ -134,12 +134,23 @@ Step 'Vulkan loader' {
 Step 'Graphics settings store' {
     # The Vulkan driver refuses this GPU unless PAN_I_WANT_A_BROKEN_VULKAN_DRIVER
     # is set; the drivers read it from here for every program.
+    # Every Direct3D device reserves its whole tiler heap (32 MB) up front,
+    # and these desktop programs only draw flat panels: 8 MB each saves about
+    # 170 MB of RAM (December 16, 2026). dwm keeps 32: at 8 it saved almost
+    # nothing and its memory is mostly screen-sized surfaces.
+    $small = 'explorer.exe', 'startmenuexperiencehost.exe', 'searchhost.exe',
+             'textinputhost.exe', 'shellexperiencehost.exe', 'tabtip.exe'
     $lm = [Microsoft.Win32.RegistryKey]::OpenBaseKey('LocalMachine', 'Registry64')
     try {
         $k = $lm.CreateSubKey('SOFTWARE\VitaMali\Graphics\Global')
         try { $k.SetValue('PAN_I_WANT_A_BROKEN_VULKAN_DRIVER', '1', 'String') } finally { $k.Dispose() }
+        foreach ($exe in $small) {
+            $k = $lm.CreateSubKey("SOFTWARE\VitaMali\Graphics\Apps\$exe")
+            try { $k.SetValue('MALIKM_TILER_HEAP_MB', '8', 'String') } finally { $k.Dispose() }
+        }
     } finally { $lm.Dispose() }
     'Global PAN_I_WANT_A_BROKEN_VULKAN_DRIVER = 1'
+    "MALIKM_TILER_HEAP_MB = 8 for $($small -join ', ')"
 }
 
 Step 'PPSSPP' {
