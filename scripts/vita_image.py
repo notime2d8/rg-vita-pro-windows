@@ -250,6 +250,9 @@ def cmd_apps(a):
         shutil.copyfile(REPO / 'image/VitaTools/Setup/Vita-FirstLogon.ps1', payload / 'Vita-FirstLogon.ps1')
         (payload / 'VitaControl').mkdir()
         shutil.copyfile(a.packages / 'VitaControl.exe', payload / 'VitaControl/VitaControl.exe')
+        # DXVK's 32-bit d3d9.dll and d3d8.dll, which VitaControl puts in SysWOW64.
+        if (a.packages / 'VitaControl-d3d9').is_dir():
+            copy_tree(a.packages / 'VitaControl-d3d9', payload / 'VitaControl/d3d9')
         for d in ('Apps', 'Runtime'):
             src = a.downloads / d
             if src.is_dir():

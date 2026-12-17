@@ -370,6 +370,9 @@ try {
             $replaced = $running.Count -gt 0
         }
         if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "VitaControl.exe is missing: $VitaControlSource" }
+        # DXVK's 32-bit d3d9.dll and d3d8.dll beside it: VitaControl puts them in SysWOW64 at sign-in.
+        $d3d = Join-Path (Split-Path $VitaControlSource) 'd3d9'
+        if (Test-Path -LiteralPath $d3d) { Copy-Item -LiteralPath $d3d -Destination (Split-Path $exe) -Recurse -Force }
         Set-Value $lm 'SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AppKey\7' 'ShellExecute' ('"{0}" --toggle' -f $exe) 'String'
         Set-LogonTasks $exe
         if ($replaced) { Start-ScheduledTask -TaskName VitaControl -TaskPath '\' }
