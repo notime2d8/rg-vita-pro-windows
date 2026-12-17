@@ -45,6 +45,3 @@ Apply-VitaTune.cmd turns the trim on again.
 
 Remote access: OpenSSH Server is installed but off. See
 C:\VitaTools\RemoteAccess\README-SSH.txt.
-
-FEX (experimental, off): another emulator for Intel/AMD programs, with AVX
-and AVX2. See C:\VitaTools\FEX\README-FEX.txt.

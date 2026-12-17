@@ -91,8 +91,7 @@ Options (`./build.sh --help`):
 
 Press HOME for VitaControl: controller mode, LEDs, display, sound, CPU and
 GPU speed, graphics options. `C:\VitaTools\README.txt` on the Vita says
-what the image set up and what is optional (FEX for x64 programs, SSH,
-VitaTune).
+what the image set up and what is optional (SSH, VitaTune).
 
 ## What is on the card
 

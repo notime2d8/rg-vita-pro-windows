@@ -102,7 +102,6 @@ rem Every script at the root of VitaTools: Enable-VitaMali.cmd,
 rem Reset-WiFiGuard.cmd and whatever a later build adds.
 copy /y "%MEDIA%\VitaTools\*.cmd" W:\VitaTools\ >> "%LOG%" 2>&1
 if exist "%MEDIA%\VitaTools\RemoteAccess\" xcopy /e /i /y "%MEDIA%\VitaTools\RemoteAccess" W:\VitaTools\RemoteAccess >> "%LOG%" 2>&1
-if exist "%MEDIA%\VitaTools\FEX\" xcopy /e /i /y "%MEDIA%\VitaTools\FEX" W:\VitaTools\FEX >> "%LOG%" 2>&1
 if exist "%MEDIA%\VitaTools\Tune\" xcopy /e /i /y "%MEDIA%\VitaTools\Tune" W:\VitaTools\Tune >> "%LOG%" 2>&1
 
 rem r4: the apps package (VitaApps.wim, next to install.wim on the Windows
@@ -388,7 +387,6 @@ rem Every script at the root of VitaTools: Enable-VitaMali.cmd,
 rem Reset-WiFiGuard.cmd and whatever a later build adds.
 copy /y "%MEDIA%\VitaTools\*.cmd" W:\VitaTools\ >> "%LOG%" 2>&1
 if exist "%MEDIA%\VitaTools\RemoteAccess\" xcopy /e /i /y "%MEDIA%\VitaTools\RemoteAccess" W:\VitaTools\RemoteAccess >> "%LOG%" 2>&1
-if exist "%MEDIA%\VitaTools\FEX\" xcopy /e /i /y "%MEDIA%\VitaTools\FEX" W:\VitaTools\FEX >> "%LOG%" 2>&1
 if exist "%MEDIA%\VitaTools\Tune\" xcopy /e /i /y "%MEDIA%\VitaTools\Tune" W:\VitaTools\Tune >> "%LOG%" 2>&1
 del "%MEDIA%\VitaResetSetup.tag" >> "%LOG%" 2>&1
 if exist "%MEDIA%\EFI\Boot\bootaa64.efi" ren "%MEDIA%\EFI\Boot\bootaa64.efi" bootaa64.winpe >> "%LOG%" 2>&1 || goto :fail

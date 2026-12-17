@@ -209,16 +209,14 @@ def cmd_stage(a):
         t.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / src, t)
     copy_tree(REPO / 'image/VitaTools', stage / 'VitaTools')
-    # Packages: VitaHardware/{Drivers,Services,Certs,VitaRotate.exe}, the
-    # graphics package and FEX's modules.
+    # Packages: VitaHardware/{Drivers,Services,Certs,VitaRotate.exe} and the
+    # graphics package.
     hw = pk / 'VitaHardware'
     for need in ('Drivers', 'Certs', 'VitaRotate.exe'):
         if not (hw / need).exists():
             raise SystemExit(f'{hw / need} is missing: run the fetch step (or --from-source) first.')
     copy_tree(hw, stage / 'VitaHardware')
     shutil.copyfile(pk / 'Graphics.wim', stage / 'VitaDisplay/Graphics.wim')
-    for dll in sorted((pk / 'FEX').glob('*.dll')):
-        shutil.copyfile(dll, stage / 'VitaTools/FEX' / dll.name)
     if a.ssh_key:
         key = a.ssh_key.read_text().strip()
         if not key.startswith('ssh-ed25519 '):
