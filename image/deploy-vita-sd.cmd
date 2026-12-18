@@ -4,6 +4,13 @@ set "MEDIA=%~d0"
 set "LOG=%~dp0deploy.log"
 if exist "%LOG%" copy /y "%LOG%" "%~dp0deploy-previous.log" >nul
 echo Vita Pro SD deployment > "%LOG%"
+rem Landscape from here on: the basic display rotates like the Windows setup
+rem screen (BasicDisplay.reg), no Mali needed. VitaRotate tries 5 times and
+rem leaves an external display alone; norotate.tag at the root skips it.
+if not exist "%MEDIA%\norotate.tag" if exist "%MEDIA%\VitaHardware\VitaRotate.exe" (
+    start "" /wait "%MEDIA%\VitaHardware\VitaRotate.exe" /once
+    echo WinPE basic display rotation returned !errorlevel!. >> "%LOG%"
+)
 if not exist "%MEDIA%\VITAPE.TAG" goto :fail
 if not exist "%MEDIA%\woa-drivers\dwcmshc\dwcmshc.inf" goto :fail
 if not exist "%MEDIA%\woa-drivers\rk3xgpio\rk3xgpio.inf" goto :fail
