@@ -53,7 +53,7 @@ cp ~/Downloads/<your 23H2 ARM64 .iso or .esd> iso/
 It downloads about 730 MB, each file checked against
 [config/assets.conf](config/assets.conf):
 
-- upstream woa-rk3576's WinPE 0.5.0, which runs the installation on the
+- upstream woa-rk3576's WinPE 0.7.0, which runs the installation on the
   Vita;
 - this project's release: the firmware and the driver, graphics and tool
   packages;
