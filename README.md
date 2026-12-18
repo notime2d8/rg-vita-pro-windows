@@ -114,14 +114,13 @@ the installation.
 `build.sh` downloads the files in [config/assets.conf](config/assets.conf)
 and checks each sha256. Most come from their own projects; these are on
 this repository's [r11](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r11)
-(packages), [r9](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r9)
-(firmware) and [r8](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r8)
+(firmware, packages, Azahar and the ARM64 Visual C++ runtime) and [r8](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r8)
 (the rest) releases:
 
 | File | Source |
 | --- | --- |
 | `VitaPro-firmware.img.xz` | [edk2-rk3576](https://github.com/notime2d8/edk2-rk3576/tree/rg-vita-pro), the commit in `default.xml` (`--from-source` builds it) |
-| `vita-packages.tar.xz` | Windows drivers from [woa-rk3576](https://github.com/notime2d8/woa-rk3576/tree/rg-vita-pro) (SD card driver dwcmshc 9.99.0.13) and [rtw89-win](https://github.com/notime2d8/rtw89-win/tree/rg-vita-pro) (rtw89win 0.0.11.13), the Mali graphics driver from [wddm-mali-g52](https://github.com/notime2d8/wddm-mali-g52/tree/rg-vita-pro) (Mali 7.11.47.2857), VitaControl 1.0.40 and VitaRotate; test-signed |
+| `vita-packages.tar.xz` | Windows drivers from [woa-rk3576](https://github.com/notime2d8/woa-rk3576/tree/rg-vita-pro) (SD card driver dwcmshc 9.99.0.13) and [rtw89-win](https://github.com/notime2d8/rtw89-win/tree/rg-vita-pro) (rtw89win 0.0.11.13), the Mali graphics driver from [wddm-mali-g52](https://github.com/notime2d8/wddm-mali-g52/tree/rg-vita-pro) (Mali 7.11.47.2874), VitaControl 1.0.43 and VitaRotate; test-signed |
 | `vulkan-1.dll` (ARM64X, x86) | the Khronos [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) v1.4.363 |
 | `dolphin-master-2609-332-arm64.7z` | the official Dolphin development build 2609-332, unchanged ([dolphin-emu.org](https://dolphin-emu.org/download/)) |
 | `ARMSX2-woa-9b2108f.zip` | [ARMSX2](https://github.com/notime2d8/ARMSX2/tree/armsx2-woa), commit `9b2108f` |

@@ -23,16 +23,16 @@
 
   <!-- UEFI firmware (RK3576 EDK2 port with the Vita board). -->
   <project name="notime2d8/edk2-rk3576" path="edk2-rk3576"
-           revision="88aac16c712f5f8170af1306cb19201491c0b59a" upstream="rg-vita-pro"
+           revision="af1ead2a7a13e7f67b4525724b6aed3208417484" upstream="rg-vita-pro"
            sync-s="true" />
 
   <!-- Windows drivers and tools (SD, I2C, audio, controls, battery, USB-C, ...). -->
   <project name="notime2d8/woa-rk3576" path="woa-rk3576"
-           revision="e7848495da8bbbb5270bd9f485ab950da7b01405" upstream="rg-vita-pro" />
+           revision="ced0811f5728757daf217046da65048cec961a7f" upstream="rg-vita-pro" />
 
   <!-- Mali-G52 WDDM display and graphics driver, and the Mesa patches. -->
   <project name="notime2d8/wddm-mali-g52" path="wddm-mali-g52"
-           revision="0ad55ae1b83cbc254483e3b48c925bd24023780f" upstream="rg-vita-pro" />
+           revision="08562daaff1f3ff03876066e9d6c29e93c19f59f" upstream="rg-vita-pro" />
 
   <!-- Realtek RTL8852BS Wi-Fi driver. -->
   <project name="notime2d8/rtw89-win" path="rtw89-win"
