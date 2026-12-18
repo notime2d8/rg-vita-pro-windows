@@ -1,5 +1,6 @@
 # Installs Dolphin (Windows ARM64) for all users from its .7z: program files, Start menu shortcut.
-# Windows' own tar.exe (libarchive) reads .7z. Settings and saves stay in the user's Documents\Dolphin Emulator.
+# Windows' own tar.exe (libarchive) reads .7z. Settings and saves stay in the user's %APPDATA%\Dolphin Emulator;
+# Dolphin-defaults (Vulkan, the Vita's GameCube pad and Wii remote mapping) go to VitaDefaults for Set-VitaDefaults.
 param([Parameter(Mandatory)][string]$Archive, [string]$Dest = "$env:ProgramFiles\Dolphin")
 $ErrorActionPreference = 'Stop'
 if (Get-Process Dolphin -ErrorAction SilentlyContinue) { throw 'Dolphin is running; close it first.' }
@@ -11,6 +12,8 @@ if (-not $exe) { Remove-Item $tmp -Recurse -Force; throw 'Dolphin.exe is not in 
 New-Item -ItemType Directory $Dest -Force | Out-Null
 Copy-Item (Join-Path $exe.DirectoryName '*') $Dest -Recurse -Force
 Remove-Item $tmp -Recurse -Force
+$defaults = Join-Path $PSScriptRoot 'Dolphin-defaults'
+if (Test-Path $defaults) { Copy-Item $defaults (Join-Path $Dest 'VitaDefaults') -Recurse -Force }
 $lnk = Join-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" 'Dolphin.lnk'
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
 $s.TargetPath = Join-Path $Dest 'Dolphin.exe'; $s.WorkingDirectory = $Dest; $s.Description = 'Dolphin (GameCube and Wii emulator)'; $s.Save()

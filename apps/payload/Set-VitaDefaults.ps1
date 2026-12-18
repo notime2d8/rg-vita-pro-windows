@@ -280,13 +280,15 @@ try {
             Copy-Item (Join-Path $duckSeed '*') $duckUser -Recurse -Force
             Write-Host 'DuckStation defaults copied.'
         }
-        # Dolphin: Vulkan for a user with no settings yet. Its default, Direct3D 11,
-        # draws GameCube games wrongly on the Mali driver (2026-12-18).
-        $dolUser = Join-Path $env:APPDATA 'Dolphin Emulator\Config'
-        if (-not (Test-Path (Join-Path $dolUser 'Dolphin.ini'))) {
+        # Dolphin: our defaults for a user with no settings yet: Vulkan (its default,
+        # Direct3D 11, draws GameCube games wrongly on the Mali driver, 2026-12-18),
+        # the owner's video settings and the Vita's GameCube pad and Wii remote mapping.
+        $dolSeed = Join-Path $env:ProgramFiles 'Dolphin\VitaDefaults'
+        $dolUser = Join-Path $env:APPDATA 'Dolphin Emulator'
+        if ((Test-Path (Join-Path $dolSeed 'Config\Dolphin.ini')) -and -not (Test-Path (Join-Path $dolUser 'Config\Dolphin.ini'))) {
             New-Item -ItemType Directory $dolUser -Force | Out-Null
-            Set-Content (Join-Path $dolUser 'Dolphin.ini') "[Core]`r`nGFXBackend = Vulkan`r`n" -Encoding ASCII
-            Write-Host 'Dolphin defaults written (Vulkan).'
+            Copy-Item (Join-Path $dolSeed '*') $dolUser -Recurse -Force
+            Write-Host 'Dolphin defaults copied.'
         }
         # Azahar: our defaults (Vulkan, async shaders, Accurate multiplication off) for a user with no settings yet.
         $azSeed = Join-Path $env:ProgramFiles 'Azahar\VitaDefaults'
