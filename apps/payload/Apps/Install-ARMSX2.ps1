@@ -1,5 +1,5 @@
-# Installs ARMSX2 (PS2 emulator; our armsx2-woa build 9b2108f (big cores first, thread pinning on) with the Vita kit:
-# portable mode, Vulkan loader, Vulkan renderer seed, "RG Vita" controls) to C:\Games\ARMSX2.
+# Installs ARMSX2 (PS2 emulator; upstream 3.0.4 + our Windows on ARM cache flush, build 11e9e4e) with the Vita kit:
+# portable mode, per-game GPU fixes, Vulkan renderer seed, "RG Vita" controls) to C:\Games\ARMSX2.
 # Portable: settings, memory cards, saves and the BIOS stay in that folder, so users get Modify on it.
 # The BIOS is not included: put the one from your own PS2 in C:\Games\ARMSX2\bios.
 param([Parameter(Mandatory)][string]$Zip, [string]$Dest = 'C:\Games\ARMSX2')
