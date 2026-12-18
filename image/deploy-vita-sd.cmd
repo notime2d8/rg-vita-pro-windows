@@ -1,16 +1,29 @@
 @echo off
 setlocal enabledelayedexpansion
 set "MEDIA=%~d0"
-set "LOG=%~dp0deploy.log"
-if exist "%LOG%" copy /y "%LOG%" "%~dp0deploy-previous.log" >nul
-echo Vita Pro SD deployment > "%LOG%"
 rem Landscape from here on: the basic display rotates like the Windows setup
 rem screen (BasicDisplay.reg), no Mali needed. VitaRotate tries 5 times and
 rem leaves an external display alone; norotate.tag at the root skips it.
-if not exist "%MEDIA%\norotate.tag" if exist "%MEDIA%\VitaHardware\VitaRotate.exe" (
-    start "" /wait "%MEDIA%\VitaHardware\VitaRotate.exe" /once
-    echo WinPE basic display rotation returned !errorlevel!. >> "%LOG%"
+rem Then the script runs again in a new, larger console (10x18 font, 120x40),
+rem which stays open at a prompt if the deployment stops.
+if /i not "%~1"=="console" (
+    set "VITAROTATE=skipped"
+    if not exist "%MEDIA%\norotate.tag" if exist "%MEDIA%\VitaHardware\VitaRotate.exe" (
+        start "" /wait "%MEDIA%\VitaHardware\VitaRotate.exe" /once
+        set "VITAROTATE=!errorlevel!"
+    )
+    reg add HKCU\Console /v FaceName /t REG_SZ /d Terminal /f >nul 2>&1
+    reg add HKCU\Console /v FontFamily /t REG_DWORD /d 0x30 /f >nul 2>&1
+    reg add HKCU\Console /v FontSize /t REG_DWORD /d 0x0012000a /f >nul 2>&1
+    reg add HKCU\Console /v WindowSize /t REG_DWORD /d 0x00280078 /f >nul 2>&1
+    reg add HKCU\Console /v ScreenBufferSize /t REG_DWORD /d 0x012c0078 /f >nul 2>&1
+    start "Vita Pro setup" cmd /k ""%~f0" console"
+    exit /b 0
 )
+set "LOG=%~dp0deploy.log"
+if exist "%LOG%" copy /y "%LOG%" "%~dp0deploy-previous.log" >nul
+echo Vita Pro SD deployment > "%LOG%"
+echo WinPE basic display rotation returned %VITAROTATE%. >> "%LOG%"
 if not exist "%MEDIA%\VITAPE.TAG" goto :fail
 if not exist "%MEDIA%\woa-drivers\dwcmshc\dwcmshc.inf" goto :fail
 if not exist "%MEDIA%\woa-drivers\rk3xgpio\rk3xgpio.inf" goto :fail
