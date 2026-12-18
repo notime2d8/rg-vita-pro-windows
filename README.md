@@ -121,7 +121,7 @@ this repository's [r11](https://github.com/notime2d8/rg-vita-pro-windows/release
 | --- | --- |
 | `VitaPro-firmware.img.xz` | [edk2-rk3576](https://github.com/notime2d8/edk2-rk3576/tree/rg-vita-pro), the commit in `default.xml` (`--from-source` builds it) |
 | `vita-packages.tar.xz` | Windows drivers from [woa-rk3576](https://github.com/notime2d8/woa-rk3576/tree/rg-vita-pro) (SD card driver dwcmshc 9.99.0.13) and [rtw89-win](https://github.com/notime2d8/rtw89-win/tree/rg-vita-pro) (rtw89win 0.0.11.13), the Mali graphics driver from [wddm-mali-g52](https://github.com/notime2d8/wddm-mali-g52/tree/rg-vita-pro) (Mali 7.11.47.2874), VitaControl 1.0.43 and VitaRotate; test-signed |
-| `vulkan-1.dll` (ARM64X, x86) | the Khronos [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) v1.4.363 |
+| `vulkan-1.dll` (ARM64X, x86) | the Khronos [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) vulkan-sdk-1.4.370.0 |
 | `dolphin-master-2609-332-arm64.7z` | the official Dolphin development build 2609-332, unchanged ([dolphin-emu.org](https://dolphin-emu.org/download/)) |
 | `ARMSX2-woa-9b2108f.zip` | [ARMSX2](https://github.com/notime2d8/ARMSX2/tree/armsx2-woa), commit `9b2108f` |
 | `Moonlight-6.2.0-vita-arm64.zip` | [moonlight-qt](https://github.com/notime2d8/moonlight-qt/tree/rg-vita-pro), `vita/build.sh` |

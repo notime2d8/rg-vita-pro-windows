@@ -118,9 +118,9 @@ Step 'Visual C++ runtimes' {
 Step 'Vulkan loader' {
     # System32 gets the ARM64X build: ARM64 and x64 (emulated) programs both
     # load it. A plain ARM64 loader fails to load in x64 programs (error 193),
-    # which then find no Vulkan device (FurMark 2, December 9). The ARM64X and
-    # ARM64 builds share version 1.4.363, so a different file of the same
-    # version is replaced too.
+    # which then find no Vulkan device (FurMark 2, December 9). ARM64X and
+    # ARM64 builds of one loader share its version, so a different file of
+    # the same version is replaced too.
     foreach ($pair in @(@('arm64x', "$env:SystemRoot\System32"), @('x86', "$env:SystemRoot\SysWOW64"))) {
         $src = Join-Path $root "Runtime\Vulkan\$($pair[0])\vulkan-1.dll"
         $dst = Join-Path $pair[1] 'vulkan-1.dll'
