@@ -10,14 +10,23 @@ if not exist "%MEDIA%\woa-drivers\rk3xgpio\rk3xgpio.inf" goto :fail
 if exist S:\ goto :fail
 if exist W:\ goto :fail
 
+rem The target is the card WinPE started from: the disk that holds this
+rem script's partition (%MEDIA%). A second card (the other slot) is left alone.
+rem WinPE has no findstr, so the line is picked with find.
 set "DISK="
-set /a COUNT=0
-for /f "tokens=2 delims==" %%i in ('wmic diskdrive where "PNPDeviceID like 'SD\\%%'" get Index /value ^| find "="') do (
-    for %%j in (%%i) do set "DISK=%%j"
-    set /a COUNT+=1
+set "LINE="
+for /f "delims=" %%l in ('wmic path Win32_LogicalDiskToPartition get Antecedent^,Dependent ^| find "%MEDIA%"') do set "LINE=%%l"
+if defined LINE for /f "tokens=2 delims=#," %%n in ("!LINE!") do set "DISK=%%n"
+if not defined DISK (
+    call :say "Could not tell which disk holds %MEDIA%. Take the card out of the second slot, then start again."
+    goto :fail
 )
-if not "%COUNT%"=="1" (
-    call :say "Found %COUNT% SD cards. Take the card out of the second slot, so only this card is in the Vita, then start again."
+set "ISSD="
+for /f "tokens=2 delims==" %%i in ('wmic diskdrive where "PNPDeviceID like 'SD\\%%'" get Index /value ^| find "="') do (
+    for %%j in (%%i) do if "%%j"=="%DISK%" set "ISSD=1"
+)
+if not defined ISSD (
+    call :say "Disk %DISK% holding %MEDIA% is not a microSD card. Take the card out of the second slot, then start again."
     goto :fail
 )
 
