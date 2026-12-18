@@ -12,6 +12,8 @@ Copy-Item (Join-Path $exe.DirectoryName '*') $Dest -Recurse -Force
 Remove-Item $tmp -Recurse -Force
 # installed.txt: PPSSPP keeps saves and settings in the user's Documents\PPSSPP instead of the program folder.
 Set-Content (Join-Path $Dest 'installed.txt') '' -Encoding ASCII
+$defaults = Join-Path $PSScriptRoot 'PPSSPP-defaults'
+if (Test-Path $defaults) { Copy-Item $defaults (Join-Path $Dest 'VitaDefaults') -Recurse -Force }
 $lnk = Join-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" 'PPSSPP.lnk'
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
 $s.TargetPath = Join-Path $Dest 'PPSSPPWindowsARM64.exe'; $s.WorkingDirectory = $Dest; $s.Description = 'PPSSPP (PSP emulator)'; $s.Save()

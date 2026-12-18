@@ -280,6 +280,16 @@ try {
             Copy-Item (Join-Path $duckSeed '*') $duckUser -Recurse -Force
             Write-Host 'DuckStation defaults copied.'
         }
+        # PPSSPP: the owner's settings (Vulkan, Vita button mapping) for a user with no
+        # settings yet. installed.txt puts them in Documents\PPSSPP; the MAC address and
+        # play history were left out, so PPSSPP makes its own.
+        $ppSeed = Join-Path $env:ProgramFiles 'PPSSPP\VitaDefaults'
+        $ppUser = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PPSSPP'
+        if ((Test-Path (Join-Path $ppSeed 'PSP\SYSTEM\ppsspp.ini')) -and -not (Test-Path (Join-Path $ppUser 'PSP\SYSTEM\ppsspp.ini'))) {
+            New-Item -ItemType Directory $ppUser -Force | Out-Null
+            Copy-Item (Join-Path $ppSeed '*') $ppUser -Recurse -Force
+            Write-Host 'PPSSPP defaults copied.'
+        }
         # Dolphin: our defaults for a user with no settings yet: Vulkan (its default,
         # Direct3D 11, draws GameCube games wrongly on the Mali driver, 2026-12-18),
         # the owner's video settings and the Vita's GameCube pad and Wii remote mapping.
