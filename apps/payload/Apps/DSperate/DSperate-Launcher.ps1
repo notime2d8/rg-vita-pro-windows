@@ -150,14 +150,14 @@ function Get-Choices($opt) {
     return , $c
 }
 
-# ---- first start on the Vita: games folder and full screen ----
+# ---- first start on the Vita: games folder, windowed ----
 if (-not (Test-Path -LiteralPath $GlobalIni) -and (Test-Path -LiteralPath $Exe)) {
     & $Exe --write-config $GlobalIni 2>$null | Out-Null
 }
 $g = Read-Ini $GlobalIni
 $seed = @{}
 if (-not $g['paths.games']) { $seed['paths.games'] = 'C:\Games\DS' }
-if (-not $g['video.fullscreen']) { $seed['video.fullscreen'] = 'true' }
+if (-not $g['video.fullscreen']) { $seed['video.fullscreen'] = 'false' }
 # Side by side fits the Vita's wide panel (top screen on the left, DSperate's default), drawn with Vulkan.
 if (-not $g['video.layout']) { $seed['video.layout'] = 'horizontal' }
 if (-not $g['video.renderer']) { $seed['video.renderer'] = 'vulkan' }
