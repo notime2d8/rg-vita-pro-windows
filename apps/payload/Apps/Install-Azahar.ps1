@@ -1,5 +1,5 @@
-# Installs Azahar (Nintendo 3DS emulator; the tordona MSVC windows-arm64 build 2127.1.1, its 10 FP16 moves
-# rewritten for the Vita's ARMv8.0 cores) for all users. Settings, saves and games' data go to the user's
+# Installs Azahar (Nintendo 3DS emulator; our own Windows ARM64 build of 2127.1.1 for the Vita's ARMv8.0 cores)
+# for all users. Settings, saves and games' data go to the user's
 # %APPDATA%\Azahar. Azahar-defaults (Vulkan, async shader compilation on, Accurate multiplication off) is kept
 # in <Dest>\VitaDefaults; Set-VitaDefaults.ps1 -UserDefaults copies it for a user who has no settings yet.
 # The Mali drivers set Azahar's own driver defaults themselves (no geometry shaders, CPU descriptor copies).
