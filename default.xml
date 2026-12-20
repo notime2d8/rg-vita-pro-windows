@@ -28,11 +28,11 @@
 
   <!-- Windows drivers and tools (SD, I2C, audio, controls, battery, USB-C, ...). -->
   <project name="notime2d8/woa-rk3576" path="woa-rk3576"
-           revision="ced0811f5728757daf217046da65048cec961a7f" upstream="rg-vita-pro" />
+           revision="eaf59068fe90af96dc2ddc0e11a803a924ab37bc" upstream="rg-vita-pro" />
 
   <!-- Mali-G52 WDDM display and graphics driver, and the Mesa patches. -->
   <project name="notime2d8/wddm-mali-g52" path="wddm-mali-g52"
-           revision="08562daaff1f3ff03876066e9d6c29e93c19f59f" upstream="rg-vita-pro" />
+           revision="43f9cbc619fe2180e3620bf59b40ec4de9c5ece1" upstream="rg-vita-pro" />
 
   <!-- Realtek RTL8852BS Wi-Fi driver. -->
   <project name="notime2d8/rtw89-win" path="rtw89-win"

@@ -113,14 +113,15 @@ the installation.
 
 `build.sh` downloads the files in [config/assets.conf](config/assets.conf)
 and checks each sha256. Most come from their own projects; these are on
-this repository's [r11](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r11)
-(firmware, packages, Azahar and the ARM64 Visual C++ runtime) and [r8](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r8)
-(the rest) releases:
+this repository's [r12](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r12)
+(packages, the Vulkan loader and the emulators), [r11](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r11)
+(firmware and the ARM64 Visual C++ runtime) and [r8](https://github.com/notime2d8/rg-vita-pro-windows/releases/tag/r8)
+(Moonlight) releases:
 
 | File | Source |
 | --- | --- |
 | `VitaPro-firmware.img.xz` | [edk2-rk3576](https://github.com/notime2d8/edk2-rk3576/tree/rg-vita-pro), the commit in `default.xml` (`--from-source` builds it) |
-| `vita-packages.tar.xz` | Windows drivers from [woa-rk3576](https://github.com/notime2d8/woa-rk3576/tree/rg-vita-pro) (SD card driver dwcmshc 9.99.0.13) and [rtw89-win](https://github.com/notime2d8/rtw89-win/tree/rg-vita-pro) (rtw89win 0.0.11.13), the Mali graphics driver from [wddm-mali-g52](https://github.com/notime2d8/wddm-mali-g52/tree/rg-vita-pro) (Mali 7.11.47.2874), VitaControl 1.0.43 and VitaRotate; test-signed |
+| `vita-packages.tar.xz` | Windows drivers from [woa-rk3576](https://github.com/notime2d8/woa-rk3576/tree/rg-vita-pro) (SD card driver dwcmshc 9.99.0.13) and [rtw89-win](https://github.com/notime2d8/rtw89-win/tree/rg-vita-pro) (rtw89win 0.0.11.13), the Mali graphics driver from [wddm-mali-g52](https://github.com/notime2d8/wddm-mali-g52/tree/rg-vita-pro) (Mali 7.11.47.2893), VitaControl 1.0.45 with DXVK 32-bit d3d9/d3d8 for older games, and VitaRotate; test-signed |
 | `vulkan-1.dll` (ARM64X, x86) | the Khronos [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) vulkan-sdk-1.4.370.0 |
 | `PPSSPP-v2.0.1-Windows-ARM64-vita.zip` | the official PPSSPP 2.0.1 Windows ARM64 zip with our own `PPSSPPWindowsARM64.exe`, built from the v2.0.1 source for ARMv8.0: depth rasterising stays on the emulator thread on big.LITTLE CPUs (as on phones), and the workarounds for ARM's own Mali driver are skipped on Mesa PanVK (they forced depth writes that slowed the Mali-G52) |
 | `dolphin-master-2609-332-arm64-vita.7z` | our own Windows ARM64 build of Dolphin (upstream master at 932908c, built for ARMv8.0 with clang-cl), laid over the official development build 2609-332 folder. Vita changes: dual-core FIFO fixes, the CPU thread idles while a game polls the GPU token or waits in OSYieldThread, and texture memory is hashed once per frame and between texture invalidates (Metroid Prime +5.5%, Fire Emblem +11%). No `Updater.exe`, so Dolphin cannot replace itself |
