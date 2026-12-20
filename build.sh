@@ -115,7 +115,15 @@ fetch() {   # name -> path
             cp "$local_copy" "$f.part"
         else
             echo "  downloading $name" >&2
-            curl -fsSL --retry 3 -o "$f.part" "$url" >&2
+            # Resume, do not restart: Microsoft's server has been seen ending the
+            # Visual C++ runtime downloads after about 2 MB every time.
+            rm -f "$f.part"
+            local try
+            for try in $(seq 1 60); do
+                curl -fsSL --retry 3 -C - -o "$f.part" "$url" >&2 && break
+                [ "$try" -lt 60 ] || die "$name: download failed ($url)"
+                echo "  $name: cut off at $(stat -c%s "$f.part" 2>/dev/null || echo 0) bytes, resuming" >&2
+            done
         fi
         echo "$sha  $f.part" | sha256sum -c --quiet >&2 || die "$name: checksum mismatch ($url)"
         mv "$f.part" "$f"
