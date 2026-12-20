@@ -300,7 +300,8 @@ try {
             Copy-Item (Join-Path $dolSeed '*') $dolUser -Recurse -Force
             Write-Host 'Dolphin defaults copied.'
         }
-        # Azahar: our defaults (Vulkan, async shaders, Accurate multiplication off) for a user with no settings yet.
+        # Azahar: our defaults (Vulkan, async shaders, Accurate multiplication off, VSync off, audio stretching on,
+        # the Vita pad in Xbox mode mapped by button label) for a user with no settings yet.
         $azSeed = Join-Path $env:ProgramFiles 'Azahar\VitaDefaults'
         $azUser = Join-Path $env:APPDATA 'Azahar'
         if ((Test-Path (Join-Path $azSeed 'config\qt-config.ini')) -and -not (Test-Path (Join-Path $azUser 'config\qt-config.ini'))) {
