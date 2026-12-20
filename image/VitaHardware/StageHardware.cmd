@@ -38,11 +38,32 @@ for /d %%d in ("%HARDWARE%\Drivers\*") do (
     if not exist "W:\VitaTools\Drivers\%%~nxd\" mkdir "W:\VitaTools\Drivers\%%~nxd"
     copy /y "%%~fd\*.*" "W:\VitaTools\Drivers\%%~nxd\" >> "%LOG%" 2>&1
 )
-set "DRIVERS=rk3xi2c rk3xspi pl330dma rk3xi2sbus rk3xsaradc es8323 csaudiork3x vitarmi vitapad vitaacc vitabatt vitausbc rtw89win rtkh5bt rk806pwrkey rknpu vdpu383 rk3576-null malivop vitacpufreq HalExtRk3576Timer"
+rem The SD card and GPIO drivers lead the list; deploy-vita-sd.cmd checks
+rem afterwards that the SD host driver's service is in the image.
+set "DRIVERS=dwcmshc rk3xgpio rk3xi2c rk3xspi pl330dma rk3xi2sbus rk3xsaradc es8323 csaudiork3x vitarmi vitapad vitaacc vitabatt vitausbc rtw89win rtkh5bt rk806pwrkey rknpu vdpu383 rk3576-null malivop vitacpufreq HalExtRk3576Timer"
 set /a N=0
 set /a TOTAL=0
 for %%p in (%DRIVERS%) do set /a TOTAL+=1
-for %%p in (%DRIVERS%) do call :stage "%%p"
+rem One DISM pass for all of them (r13+): each /Add-Driver call opens and
+rem closes the Windows image again, which cost most of the staging time with
+rem one call per driver. If the pass reports any error, every driver is
+rem staged once more on its own, as before, so one bad package costs only time.
+set "DSET=W:\VitaScratch\DriverSet"
+if exist "%DSET%\" rmdir /s /q "%DSET%" >> "%LOG%" 2>&1
+for %%p in (%DRIVERS%) do xcopy /e /i /y /q "%HARDWARE%\Drivers\%%p" "%DSET%\%%p" >> "%LOG%" 2>&1
+echo [%TIME:~0,8%]   %TOTAL% drivers in one pass ^(about 2 minutes, no output meanwhile^)
+dism /English /ScratchDir:W:\VitaScratch /Image:W:\ /Add-Driver /Driver:"%DSET%" /Recurse /ForceUnsigned > "W:\VitaScratch\drivers.log" 2>&1
+set "RC=%errorlevel%"
+type "W:\VitaScratch\drivers.log" >> "%LOG%"
+set "OK=0"
+for /f %%c in ('type "W:\VitaScratch\drivers.log" ^| find /c "successfully installed"') do set "OK=%%c"
+echo One-pass driver staging returned %RC% ^(%OK% of %TOTAL% installed^). >> "%LOG%"
+echo [%TIME:~0,8%]   %OK% of %TOTAL% drivers staged
+if not "%RC%"=="0" (
+    echo [%TIME:~0,8%]   The pass reported an error; staging each driver on its own
+    for %%p in (%DRIVERS%) do call :stage "%%p"
+)
+rmdir /s /q "%DSET%" >> "%LOG%" 2>&1
 
 copy /y "%HARDWARE%\VitaHardwareSetup.cmd" W:\VitaTools\VitaHardwareSetup.cmd >> "%LOG%" 2>&1 || exit /b 1
 if not exist W:\Windows\Panther mkdir W:\Windows\Panther

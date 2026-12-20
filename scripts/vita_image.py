@@ -14,7 +14,7 @@ The card holds, from the start:
                package VitaApps.wim and the tags the deployment checks
 
 On the Vita, the firmware boots WinPE, WinPE runs deploy-vita-sd.cmd, which
-stages the drivers, apps and settings into the applied Windows (about 10
+stages the drivers, apps and settings into the applied Windows (about 4
 minutes) and makes the card boot Windows. Windows setup then finishes on the
 Vita.
 

@@ -225,6 +225,13 @@ Step 'Remove preinstalled ads and trials' {
         'Microsoft.OutlookForWindows', 'microsoft.windowscommunicationsapps', 'Microsoft.People', 'Microsoft.Todos',
         'MicrosoftTeams', 'MicrosoftCorporationII.MicrosoftFamily', 'Microsoft.WindowsFeedbackHub', 'Microsoft.WindowsMaps',
         'Microsoft.Windows.DevHome', 'MicrosoftCorporationII.QuickAssist'
+    # Since r13 WinPE no longer removes VitaHardware\RemoveApps.txt's list from the offline image (one slow
+    # DISM call per app); deploy-vita-sd.cmd copies the list here and it is removed with the apps above.
+    $list = Join-Path $root 'RemoveApps.txt'
+    if (Test-Path $list) {
+        $gone += Get-Content $list | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') }
+        $gone = $gone | Sort-Object -Unique
+    }
     $n = 0
     foreach ($p in Get-AppxProvisionedPackage -Online | Where-Object { $gone -contains $_.DisplayName }) {
         try { Remove-AppxProvisionedPackage -Online -PackageName $p.PackageName -ErrorAction Stop | Out-Null; $n++ }

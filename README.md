@@ -80,9 +80,9 @@ Options (`./build.sh --help`):
 2. Put the card in the Vita's first card slot (the one it boots from),
    take any card out of the second slot, and switch it on.
 3. WinPE starts and prepares Windows on the card: drivers, graphics, apps
-   and settings, about 10 minutes, with each step on screen. The Vita then
+   and settings, about 4 minutes, with each step on screen. The Vita then
    restarts.
-4. Windows setup finishes on the Vita (about 10 minutes and a few
+4. Windows setup finishes on the Vita (about 20 minutes and a few
    restarts). Answer the questions with the touchscreen; a USB keyboard
    helps for typing.
 5. At the end of setup ("Just a moment") the apps and runtimes install by

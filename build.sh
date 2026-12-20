@@ -219,6 +219,6 @@ Done: $out/$name.img
 Write it to the whole card (not a partition), for example:
   sudo dd if=$out/$name.img of=/dev/sdX bs=4M conv=fsync status=progress
 Then put the card in the Vita's first slot (TF1) and switch it on: WinPE
-stages the drivers and apps (about 10 minutes), restarts, and Windows setup
+stages the drivers and apps (about 4 minutes), restarts, and Windows setup
 finishes on the Vita. See README.md for what happens next.
 EOF

@@ -64,7 +64,7 @@ if not exist S:\VITAESP.TAG goto :fail
 if not exist W:\VITAWINDOWS.tag goto :fail
 rem r5: Windows can be applied to the card on the build PC already
 rem (VitaPreApplied.tag next to it); then there is no install.wim and this
-rem deployment only stages drivers, apps and settings (about 10 minutes).
+rem deployment only stages drivers, apps and settings (about 4 minutes).
 set "PREAPPLIED="
 if exist W:\VitaPreApplied.tag if exist W:\Windows\System32\config\SYSTEM set "PREAPPLIED=1"
 if not defined PREAPPLIED if not exist W:\install.wim goto :fail
@@ -78,7 +78,7 @@ if exist "%MEDIA%\VitaStaged.tag" (
     goto :bootfiles
 )
 if defined PREAPPLIED (
-    call :say "Windows was unpacked on the PC; staging drivers, apps and settings (about 10 minutes)."
+    call :say "Windows was unpacked on the PC; staging drivers, apps and settings (about 4 minutes)."
     if not exist W:\VitaScratch mkdir W:\VitaScratch >> "%LOG%" 2>&1
     goto :staging
 )
@@ -109,20 +109,16 @@ if not exist W:\VitaScratch mkdir W:\VitaScratch >> "%LOG%" 2>&1
 rem Every step below prints a timestamped line, so a long DISM call shows as
 rem the last line's time standing still rather than an empty window.
 echo.
-echo Staging drivers, apps and settings into Windows: about 6 minutes. Each driver can take up to
-echo a minute with no new output; the times show when each step started.
+echo Staging drivers, apps and settings into Windows: about 3 minutes. A long DISM call shows
+echo as no new output; the times show when each step started.
 echo.
-rem r6b: the SD host driver is dwcmshc 9.99.0.6 (UHS-I SDR104 at 1.8 V, TF2 hot swap
-rem fix), tested on the 64 GB card on December 2, 2026; its INF carries SdCmdFlags.
-call :say "Step 1 of 6: SD card (fast SDR104 mode) and GPIO drivers."
-for %%p in (dwcmshc rk3xgpio) do (
-    call :say "  %%p"
-    dism /English /ScratchDir:W:\VitaScratch /Image:W:\ /Add-Driver /Driver:"%MEDIA%\VitaHardware\Drivers\%%p\%%p.inf" /ForceUnsigned >> "%LOG%" 2>&1 || goto :fail
-)
-
-call :say "Step 2 of 6: graphics driver."
+rem The SD host driver (dwcmshc, UHS-I SDR104 at 1.8 V; its INF carries
+rem SdCmdFlags) and the GPIO driver are staged with the others in step 2's
+rem single DISM pass (r13+); step 4 stops the deployment if dwcmshc's
+rem service is not in the image.
+call :say "Step 1 of 5: graphics driver."
 call "%MEDIA%\VitaDisplay\EnableSetupDisplay.cmd" "%MEDIA%" Windows
-call :say "Step 3 of 6: hardware drivers and services."
+call :say "Step 2 of 5: hardware drivers (SD card, GPIO and the rest) and services."
 call "%MEDIA%\VitaHardware\StageHardware.cmd" "%MEDIA%" Windows
 
 if not exist W:\VitaTools mkdir W:\VitaTools >> "%LOG%" 2>&1
@@ -136,7 +132,7 @@ if exist "%MEDIA%\VitaTools\Tune\" xcopy /e /i /y "%MEDIA%\VitaTools\Tune" W:\Vi
 rem r4: the apps package (VitaApps.wim, next to install.wim on the Windows
 rem partition) goes to C:\VitaTools\Setup; SetupComplete.cmd runs its
 rem first-start setup at the end of Windows setup.
-call :say "Step 4 of 6: apps package and first-start setup."
+call :say "Step 3 of 5: apps package and first-start setup."
 if not exist W:\VitaTools\Setup\Vita-FirstSetup.ps1 (
     if not exist W:\VitaApps.wim goto :fail
     if not exist W:\VitaTools\Setup mkdir W:\VitaTools\Setup >> "%LOG%" 2>&1
@@ -158,11 +154,13 @@ copy /y W:\VitaTools\Setup\SetupComplete.cmd W:\Windows\Setup\Scripts\SetupCompl
 copy /y W:\VitaTools\Setup\README.txt W:\VitaTools\README.txt >> "%LOG%" 2>&1
 if exist W:\VitaApps.wim del W:\VitaApps.wim >> "%LOG%" 2>&1
 rem Built-in apps the Vita does without (ads, trials, phone, camera and
-rem similar; VitaHardware\RemoveApps.txt lists them by package family),
-rem removed from the offline image so no new account gets them.
-if exist "%MEDIA%\VitaHardware\RemoveApps.txt" call :removeapps
+rem similar; VitaHardware\RemoveApps.txt lists them by package family). Since
+rem r13 they are not removed here, one slow offline DISM call per app, but by
+rem Vita-FirstSetup.ps1 at the end of Windows setup, before the first sign-in,
+rem so no new account gets them either way.
+if exist "%MEDIA%\VitaHardware\RemoveApps.txt" copy /y "%MEDIA%\VitaHardware\RemoveApps.txt" W:\VitaTools\Setup\RemoveApps.txt >> "%LOG%" 2>&1
 
-call :say "Step 5 of 6: boot and setup settings."
+call :say "Step 4 of 5: boot and setup settings."
 reg load HKLM\VITASYS W:\Windows\System32\config\SYSTEM >> "%LOG%" 2>&1 || goto :fail
 set "CS="
 for /f "tokens=3" %%v in ('reg query HKLM\VITASYS\Select /v Current ^| find "Current"') do set /a CS=%%v
@@ -256,7 +254,7 @@ if errorlevel 1 (
 > "%MEDIA%\VitaStaged.tag" echo Steps 1-5 done %DATE% %TIME%
 
 :bootfiles
-call :say "Step 6 of 6: Windows boot files."
+call :say "Step 5 of 5: Windows boot files."
 rem r5 (December 2, 2026): on the first card with Windows unpacked on the PC,
 rem bcdboot stopped with only "Failure when attempting to copy boot files"
 rem and wrote nothing to S:. /v logs its reason; if it still refuses, the
@@ -323,35 +321,6 @@ bcdedit /store "%BCD%" /set %OS% recoveryenabled No >> "%LOG%" 2>&1
 bcdedit /store "%BCD%" /displayorder %OS% >> "%LOG%" 2>&1 || exit /b 1
 bcdedit /store "%BCD%" /default %OS% >> "%LOG%" 2>&1 || exit /b 1
 bcdedit /store "%BCD%" /enum all >> "%LOG%" 2>&1
-exit /b 0
-
-:removeapps
-set "APPS=W:\VitaScratch\provisioned.txt"
-dism /English /ScratchDir:W:\VitaScratch /Image:W:\ /Get-ProvisionedAppxPackages > "%APPS%" 2>> "%LOG%"
-if errorlevel 1 (
-    call :say "  Could not list the built-in apps; they stay."
-    exit /b 0
-)
-set /a REMOVED=0
-call :say "  Removing built-in ads, trials and extra apps (about 2 minutes)."
-rem WinPE has no findstr.exe, so the lines and names are matched in cmd itself.
-for /f "usebackq tokens=1,* delims=:" %%a in ("%APPS%") do if "%%a"=="PackageName " call :removeapp %%b
-call :say "  %REMOVED% built-in apps removed."
-exit /b 0
-
-:removeapp
-set "PKG=%~1"
-for /f "usebackq eol=# delims=" %%n in ("%MEDIA%\VitaHardware\RemoveApps.txt") do (
-    call :removeif "%%n"
-)
-exit /b 0
-
-rem Removes %PKG% when it starts with the family name %1 and "_".
-:removeif
-set "TAIL="
-call set "TAIL=%%PKG:*%~1_=%%"
-if /i not "%~1_%TAIL%"=="%PKG%" exit /b 0
-dism /English /ScratchDir:W:\VitaScratch /Image:W:\ /Remove-ProvisionedAppxPackage /PackageName:%PKG% >> "%LOG%" 2>&1 && set /a REMOVED+=1
 exit /b 0
 
 :unloadfail
