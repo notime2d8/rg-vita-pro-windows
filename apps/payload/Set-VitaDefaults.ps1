@@ -47,9 +47,20 @@ function Set-Profile($base, [string]$prefix) {
     foreach ($id in $panel, $basicPanel) {
         Set-Value $base ($prefix + "Control Panel\Desktop\PerMonitorSettings\$id") 'DpiValue' 3 -IfMissing
     }
-    # Qt programs (DuckStation, ARMSX2, Dolphin) at 0.8 of the 175% above: their settings
-    # windows do not fit 1097 x 617 otherwise (owner, December 8, 2026).
-    Set-Value $base ($prefix + 'Environment') 'QT_SCALE_FACTOR' '0.8' 'String' -IfMissing
+    # Custom scaling 230% (Settings > Display > Scale > Custom), the owner's choice of
+    # December 19, 2026: it replaces the per-panel 175% above once the user signs in.
+    $desk = $prefix + 'Control Panel\Desktop'
+    Set-Value $base $desk 'LogPixels' 221
+    Set-Value $base $desk 'Win8DpiScaling' 1
+    # Animation effects and transparency effects off, as the owner set them in Settings
+    # (December 19, 2026). The mask is the one Settings wrote with animations off.
+    Set-Value $base $desk 'UserPreferencesMask' ([byte[]](0x90, 0x12, 0x07, 0x80, 0x10, 0x00, 0x00, 0x00)) 'Binary'
+    Set-Value $base ($desk + '\WindowMetrics') 'MinAnimate' '0' 'String'
+    Set-Value $base ($prefix + 'Software\Microsoft\Windows\CurrentVersion\Themes\Personalize') 'EnableTransparency' 0
+    # Qt programs (DuckStation, ARMSX2, Dolphin, Azahar, Moonlight, VLC) at 0.6 of the 230%
+    # above: the size the owner confirmed fits at 175% x 0.8 (their settings windows
+    # overflow the 1920 x 1080 panel otherwise).
+    Set-Value $base ($prefix + 'Environment') 'QT_SCALE_FACTOR' '0.6' 'String' -IfMissing
 }
 function Set-Panel($control) {
     $path = "$control\Control\GraphicsDrivers\Configuration\$panel"
