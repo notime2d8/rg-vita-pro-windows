@@ -23,12 +23,12 @@
 
   <!-- UEFI firmware (RK3576 EDK2 port with the Vita board). -->
   <project name="notime2d8/edk2-rk3576" path="edk2-rk3576"
-           revision="af1ead2a7a13e7f67b4525724b6aed3208417484" upstream="rg-vita-pro"
+           revision="0e574dfaa6237e1e307b1f876a07c750081bd2ca" upstream="rg-vita-pro"
            sync-s="true" />
 
   <!-- Windows drivers and tools (SD, I2C, audio, controls, battery, USB-C, ...). -->
   <project name="notime2d8/woa-rk3576" path="woa-rk3576"
-           revision="eaf59068fe90af96dc2ddc0e11a803a924ab37bc" upstream="rg-vita-pro" />
+           revision="3f010614b4fc76c1591a15c78b787e6e43babe4d" upstream="rg-vita-pro" />
 
   <!-- Mali-G52 WDDM display and graphics driver, and the Mesa patches. -->
   <project name="notime2d8/wddm-mali-g52" path="wddm-mali-g52"
